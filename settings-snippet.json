@@ -1,0 +1,36 @@
+{
+  "_comment": "将以下三处配置合并到 ~/.claude/settings.json，或直接运行 install.sh 自动完成。",
+
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/token-session.sh",
+            "timeout": 5,
+            "async": true
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/token-monitor.sh",
+            "timeout": 30,
+            "statusMessage": "记录 token 统计..."
+          }
+        ]
+      }
+    ]
+  },
+
+  "statusLine": {
+    "type": "command",
+    "command": "bash ~/.claude/token-usage/statusline.sh",
+    "refreshInterval": 10
+  }
+}
